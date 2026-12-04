@@ -66,7 +66,7 @@ function About() {
             </a>
 
             <a
-              href="/Brandon_Viaje_Resume.pdf"
+              href="/BrandonViajeResume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Resume"
