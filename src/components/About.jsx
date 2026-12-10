@@ -1,6 +1,7 @@
 import NavBar from "./NavBar";
 import { FaGithub, FaLinkedin, FaFilePdf } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import { SiDevpost, SiLeetcode } from "react-icons/si";
 
 function About() {
   return (
@@ -63,6 +64,24 @@ function About() {
               aria-label="LinkedIn"
             >
               <FaLinkedin className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
+            </a>
+
+            <a
+              href="https://devpost.com/brandonviaje"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Devpost"
+            >
+              <SiDevpost className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
+            </a>
+
+            <a
+              href="https://leetcode.com/u/Bvftw/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode"
+            >
+              <SiLeetcode className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
             </a>
 
             <a
