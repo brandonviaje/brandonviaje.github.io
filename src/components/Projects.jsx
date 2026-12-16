@@ -183,11 +183,11 @@ function Projects() {
       <div className="flex flex-col mt-16 mb-24 w-full max-w-2xl px-6 sm:px-8">
         <NavBar />
 
-        <header className="mt-10 mb-12">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        <header className="mt-16 mb-12">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
             Projects
           </h1>
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-gray-400">
             Systems, ML, and the occasional Web App.
           </p>
         </header>
