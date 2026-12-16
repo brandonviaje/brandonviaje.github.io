@@ -1,7 +1,13 @@
 import NavBar from "./NavBar";
-import { FaGithub, FaLinkedin, FaFilePdf } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
-import { SiDevpost, SiLeetcode } from "react-icons/si";
+
+const links = [
+  { label: "email", href: "mailto:viajebrandon@gmail.com" },
+  { label: "github", href: "https://github.com/brandonviaje" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/brandon-viaje/" },
+  { label: "devpost", href: "https://devpost.com/brandonviaje" },
+  { label: "leetcode", href: "https://leetcode.com/u/Bvftw/" },
+  { label: "resume", href: "/BrandonViajeResume.pdf" },
+];
 
 function About() {
   return (
@@ -9,89 +15,53 @@ function About() {
       id="about"
       className="flex justify-center px-6 sm:px-8 text-[#F6F8FF] min-h-screen"
     >
-      <div className="flex flex-col mt-16 w-full max-w-2xl items-start">
+      <div className="flex flex-col mt-16 w-full max-w-xl items-start">
         <NavBar />
 
-        <div className="my-10 w-full animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-gray-400 mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-            Open to Winter 2027 Internships
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight leading-tight bg-gradient-to-br from-white to-gray-500 bg-clip-text text-transparent">
+        <div className="mt-16 w-full">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
             Brandon Viaje
           </h1>
+          <ul className="mt-2 space-y-2 text-gray-400">
+            <li className="flex flex-wrap gap-x-3">
+              <span>
+                <span className="text-white">swe</span> @ ontario government
+              </span>
+              <span className="text-gray-600">·</span>
+              <span>
+                <span className="text-white">cs</span> @ ontario tech university
+              </span>
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+              Open to Fall 2027 internships
+            </li>
+          </ul>
 
-          <h2 className="text-lg sm:text-xl md:text-2xl mt-3 font-semibold text-blue-400">
-            CS @ Ontario Tech University
-          </h2>
-
-          <div className="mt-8 space-y-4 text-base md:text-lg leading-relaxed text-gray-400 max-w-prose">
+          <div className="mt-5 space-y-4 leading-relaxed text-gray-400">
             <p>
-              I specialize in <span className="text-white">high-performance systems</span>, 
-              machine learning pipelines, and robust backend architecture. I'm driven by the 
-              challenge of squeeze every bit of efficiency out of modern hardware.
+              I work on high-performance systems, machine learning pipelines,
+              and backend architecture mostly in C++ and CUDA, squeezing
+              efficiency out of modern hardware.
             </p>
-            
             <p>
-              When I'm not optimizing <code className="text-sm bg-white/10 px-1 rounded text-pink-400">CUDA</code> kernels 
-              or writing systems-level <code className="text-sm bg-white/10 px-1 rounded text-pink-400">C++</code>, you'll likely find me at a piano, analyzing a 
-              chess middle-game, fishing, or hitting the gym.
+              Outside of code: piano, chess, fishing, baking, gym
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-8 mt-10 text-2xl text-gray-400">
-            <a href="mailto:viajebrandon@gmail.com" aria-label="Email">
-              <MdEmail className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
-            </a>
-
-            <a
-              href="https://github.com/brandonviaje"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <FaGithub className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/brandon-viaje/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <FaLinkedin className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
-            </a>
-
-            <a
-              href="https://devpost.com/brandonviaje"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Devpost"
-            >
-              <SiDevpost className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
-            </a>
-
-            <a
-              href="https://leetcode.com/u/Bvftw/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LeetCode"
-            >
-              <SiLeetcode className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
-            </a>
-
-            <a
-              href="/BrandonViajeResume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Resume"
-            >
-              <FaFilePdf className="hover:text-white hover:-translate-y-1 transition-all duration-300" />
-            </a>
+          <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-500">
+            {links.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                {...(href.startsWith("http") || href.endsWith(".pdf")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="underline underline-offset-4 decoration-gray-700 hover:text-white hover:decoration-white transition-colors"
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

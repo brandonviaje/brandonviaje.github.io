@@ -188,7 +188,7 @@ function Projects() {
             Projects
           </h1>
           <p className="mt-2 text-gray-500">
-            Systems, ML, and the occasional web app.
+            Systems, ML, and the occasional Web App.
           </p>
         </header>
 
