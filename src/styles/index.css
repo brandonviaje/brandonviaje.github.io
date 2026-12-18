@@ -15,6 +15,21 @@ body,
 body {
   margin: 0;
   background-color: #131316;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='rgb(160,205,170)' fill-opacity='.18'%3E%3Cellipse cx='14' cy='18' rx='2.8' ry='1.1' transform='rotate(-30 14 18)'/%3E%3Cellipse cx='44' cy='10' rx='2.6' ry='1' transform='rotate(25 44 10)'/%3E%3Cellipse cx='34' cy='46' rx='2.8' ry='1.1' transform='rotate(-60 34 46)'/%3E%3Cellipse cx='56' cy='38' rx='2.2' ry='.9' transform='rotate(10 56 38)'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  animation: falling-leaves 45s linear infinite;
+}
+
+@keyframes falling-leaves {
+  to {
+    background-position: 16px 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
 }
 
 .post {
@@ -62,3 +77,109 @@ body {
 .post pre code { background: none; padding: 0; }
 .post hr { border-color: var(--color-gray-800); }
 .post img { border-radius: 6px; }
+
+/* GitHub contributions chart: scale to fit the column instead of scrolling */
+.react-activity-calendar {
+  width: 100% !important;
+}
+.react-activity-calendar__scroll-container {
+  overflow: visible !important;
+}
+.react-activity-calendar__calendar {
+  width: 100%;
+  height: auto;
+}
+
+/* Princess Mononoke flower next to the name on the About page (components/MononokeFlower.jsx).
+   It sprouts like the plants under the Forest Spirit's steps, blooms, then sways. Each animation
+   only sets the starting state, so with animations off the flower just shows fully grown. */
+.mononoke-flower {
+  display: inline-block;
+  width: 0.68em;
+  height: 1.15em;
+  margin: -0.3em 0 0 0.3em; /* the negative top margin keeps it from making the line taller */
+  vertical-align: -0.12em; /* sits a little below the letters' baseline */
+  overflow: visible;
+}
+.mononoke-flower .plant {
+  transform-box: view-box;
+  transform-origin: 9px 37px; /* the base of the stem */
+  animation: flower-sway 7s ease-in-out 1.8s infinite;
+}
+.mononoke-flower .sprout {
+  animation: flower-grow 0.7s ease-out 0.2s backwards;
+}
+.mononoke-flower .grass-left,
+.mononoke-flower .grass-right {
+  animation-duration: 0.35s;
+}
+.mononoke-flower .grass-left { animation-delay: 0.05s; }
+.mononoke-flower .grass-right { animation-delay: 0.15s; }
+.mononoke-flower .leaf,
+.mononoke-flower .petal,
+.mononoke-flower .flower-center {
+  transform-box: fill-box;
+  animation: flower-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+.mononoke-flower .leaf-left { transform-origin: 100% 100%; animation-delay: 0.45s; }
+.mononoke-flower .leaf-right { transform-origin: 0% 100%; animation-delay: 0.6s; }
+.mononoke-flower .petal { transform-origin: 50% 100%; animation-duration: 0.5s; } /* delays are set per petal */
+.mononoke-flower .flower-center { transform-origin: center; animation-delay: 0.75s; }
+
+@keyframes flower-grow {
+  from { stroke-dasharray: 1 1.5; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1 1.5; stroke-dashoffset: 0; }
+}
+@keyframes flower-pop {
+  from { transform: scale(0); }
+}
+@keyframes flower-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(2.5deg); }
+  70% { transform: rotate(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mononoke-flower * { animation: none !important; }
+}
+
+/* Sleeping cat lying on top of the contributions chart (components/SleepingCat.jsx). Its bottom is
+   set from JavaScript to the grid's top edge; it stays hidden until then. Its width is a share of
+   the chart's width, so it scales with the squares. */
+.sleepy-cat {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 8.5%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  visibility: hidden;
+}
+/* lift the month labels so the cat has room to lie between them and the squares */
+.react-activity-calendar__legend-month {
+  transform: translateY(-22px);
+}
+.sleepy-cat .cat-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cat-breathe 3.6s ease-in-out infinite;
+}
+.sleepy-cat .cat-zzz text {
+  opacity: 0;
+  animation: cat-zzz 3.6s ease-out infinite;
+}
+.sleepy-cat .cat-zzz text:nth-child(2) { animation-delay: 1.2s; }
+.sleepy-cat .cat-zzz text:nth-child(3) { animation-delay: 2.4s; }
+
+@keyframes cat-breathe {
+  50% { transform: scale(1.025, 0.965); }
+}
+@keyframes cat-zzz {
+  0% { opacity: 0; transform: translate(0, 0); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(7px, -10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sleepy-cat * { animation: none !important; }
+  .sleepy-cat .cat-zzz text:nth-child(3) { opacity: 0.7; transform: translate(4px, -5px); }
+}

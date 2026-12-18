@@ -7,7 +7,7 @@ import Post from "./components/Post";
 
 function App() {
   return (
-    <div className="overflow-x-hidden min-h-screen bg-[#131316] text-white">
+    <div className="overflow-x-hidden min-h-screen text-white">
       <Routes>
         <Route index element={<About />} />
         <Route path="projects" element={<Projects />} />
