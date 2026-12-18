@@ -78,7 +78,6 @@ body {
 .post hr { border-color: var(--color-gray-800); }
 .post img { border-radius: 6px; }
 
-/* GitHub contributions chart: scale to fit the column instead of scrolling */
 .react-activity-calendar {
   width: 100% !important;
 }
@@ -90,20 +89,17 @@ body {
   height: auto;
 }
 
-/* Princess Mononoke flower next to the name on the About page (components/MononokeFlower.jsx).
-   It sprouts like the plants under the Forest Spirit's steps, blooms, then sways. Each animation
-   only sets the starting state, so with animations off the flower just shows fully grown. */
 .mononoke-flower {
   display: inline-block;
   width: 0.68em;
   height: 1.15em;
-  margin: -0.3em 0 0 0.3em; /* the negative top margin keeps it from making the line taller */
-  vertical-align: -0.12em; /* sits a little below the letters' baseline */
+  margin: -0.3em 0 0 0.3em; 
+  vertical-align: -0.12em; 
   overflow: visible;
 }
 .mononoke-flower .plant {
   transform-box: view-box;
-  transform-origin: 9px 37px; /* the base of the stem */
+  transform-origin: 9px 37px; 
   animation: flower-sway 7s ease-in-out 1.8s infinite;
 }
 .mononoke-flower .sprout {
@@ -142,9 +138,6 @@ body {
   .mononoke-flower * { animation: none !important; }
 }
 
-/* Sleeping cat lying on top of the contributions chart (components/SleepingCat.jsx). Its bottom is
-   set from JavaScript to the grid's top edge; it stays hidden until then. Its width is a share of
-   the chart's width, so it scales with the squares. */
 .sleepy-cat {
   position: absolute;
   right: 0;
@@ -155,7 +148,7 @@ body {
   pointer-events: none;
   visibility: hidden;
 }
-/* lift the month labels so the cat has room to lie between them and the squares */
+
 .react-activity-calendar__legend-month {
   transform: translateY(-22px);
 }
