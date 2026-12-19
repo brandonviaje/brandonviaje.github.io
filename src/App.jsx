@@ -7,13 +7,16 @@ import MusicToggle from "./components/MusicToggle";
 
 function App() {
   return (
-    <div className="overflow-x-hidden min-h-screen text-white">
+    <div className="flex min-h-screen flex-col overflow-x-hidden text-white">
       <MusicToggle />
-      <Routes>
-        <Route index element={<About />} />
-        <Route path="projects" element={<Projects />} />
-        <Route path="moments" element={<Moments />} />
-      </Routes>
+      <main className="flex-1">
+        <Routes>
+          <Route index element={<About />} />
+          <Route path="projects" element={<Projects />} />
+          <Route path="moments" element={<Moments />} />
+        </Routes>
+      </main>
+      <footer className="pb-6 text-center text-xs tracking-wide text-gray-500">© {new Date().getFullYear()} Brandon Viaje</footer>
     </div>
   );
 }
