@@ -1,34 +1,9 @@
-import { GitHubCalendar } from "react-github-calendar";
-import "react-github-calendar/tooltips.css";
 import NavBar from "./NavBar";
 import MononokeFlower from "./MononokeFlower";
 import SleepingCat from "./SleepingCat";
+import ContributionGraph from "./ContributionGraph";
 
 const year = new Date().getFullYear();
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-function fillPartialWeeks(days) {
-  if (days.length === 0) return days;
-  const toDate = (iso) => new Date(`${iso}T00:00:00Z`);
-  const toISO = (date) => date.toISOString().slice(0, 10);
-  const empty = (date) => ({ date: toISO(date), count: 0, level: 0 });
-  const first = toDate(days[0].date);
-  const last = toDate(days.at(-1).date);
-  const before = [];
-  for (let back = first.getUTCDay(); back > 0; back--) {
-    before.push(empty(new Date(first.getTime() - back * DAY_MS)));
-  }
-  const after = [];
-  for (let ahead = 1; ahead <= 6 - last.getUTCDay(); ahead++) {
-    after.push(empty(new Date(last.getTime() + ahead * DAY_MS)));
-  }
-  return [...before, ...days, ...after];
-}
-
-const calendarTheme = {
-  dark: ["#1e1e22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-};
-
 const links = [
   { label: "email", href: "mailto:viajebrandon@gmail.com" },
   { label: "github", href: "https://github.com/brandonviaje" },
@@ -42,7 +17,7 @@ function About() {
   return (
     <section
       id="about"
-      className="flex justify-center px-6 sm:px-8 text-[#F6F8FF] min-h-screen"
+      className="flex justify-center px-6 sm:px-8 text-[#F6F8FF]"
     >
       <div className="flex flex-col mt-16 w-full max-w-2xl items-start">
         <NavBar />
@@ -81,25 +56,7 @@ function About() {
 
           <div className="relative mt-14 w-full text-gray-500">
             <SleepingCat />
-            <GitHubCalendar
-              username="brandonviaje"
-              year={year}
-              transformData={fillPartialWeeks}
-              labels={{ totalCount: `{{count}} contributions in ${year}` }}
-              colorScheme="dark"
-              theme={calendarTheme}
-              blockSize={9}
-              blockMargin={3}
-              fontSize={12}
-              tooltips={{
-                activity: {
-                  text: (a) =>
-                    a.date.startsWith(String(year))
-                      ? `${a.count} contribution${a.count === 1 ? "" : "s"} on ${a.date}`
-                      : `not part of ${year}`,
-                },
-              }}
-            />
+            <ContributionGraph year={year} />
           </div>
 
           <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-500">
