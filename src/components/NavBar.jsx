@@ -30,12 +30,12 @@ function NavBar() {
       </Link>
 
       <Link
-        to="/writings"
+        to="/moments"
         className={`${linkStyles} ${
-          location.pathname === "/writings" ? "text-white" : "text-gray-300"
+          location.pathname === "/moments" ? "text-white" : "text-gray-300"
         }`}
       >
-        writings
+        moments
         <span className={underline}></span>
       </Link>
     </nav>
