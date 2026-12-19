@@ -6,7 +6,7 @@ const entries = [
   { photo: "rabbit.mp4", caption: "head pats", tag: "friends" },
   { photo: "activate.jpg", caption: "activate", tag: "friends" },
   { photo: "fireworks.jpg", caption: "fireworks 🎆", tag: "places" },
-  { photo: "squad.jpg", caption: "future starbucks workers", tag: "friends" },
+  { photo: "hackathon.mp4", caption: "hackathon", tag: "friends" },
   { photo: "camping.jpg", caption: "sunset @ algonquin", tag: "places" },
   { photo: "thai_food.jpg", caption: "thai food", tag: "food" },
   { photo: "arcade_master.jpg", caption: "arcade master", tag: "friends" },
