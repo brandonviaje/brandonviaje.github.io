@@ -21,7 +21,7 @@ npm run dev
 npm run deploy
 ```
 
-builds it and pushes to gh-pages. that's literally it
+builds it and pushes to gh-pages. 
 
 ## todo
 
