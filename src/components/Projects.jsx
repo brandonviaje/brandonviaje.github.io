@@ -80,14 +80,6 @@ const projectsData = [
     categories: ["ML"],
   },
   {
-    name: "Semp",
-    tech: "C++20, CMake, GoogleTest",
-    description:
-      "A custom programming language and compiler implemented from scratch using a recursive descent parser and an LL(1) grammar.",
-    link: "https://github.com/brandonviaje/semp",
-    categories: ["Systems"],
-  },
-  {
     name: "Spam Detector",
     tech: "Java, Maven",
     description:
