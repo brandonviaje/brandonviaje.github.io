@@ -30,6 +30,16 @@ function NavBar() {
       </Link>
 
       <Link
+        to="/writings"
+        className={`${linkStyles} ${
+          location.pathname.startsWith("/writings") ? "text-white" : "text-gray-300"
+        }`}
+      >
+        writings
+        <span className={underline}></span>
+      </Link>
+
+      <Link
         to="/moments"
         className={`${linkStyles} ${
           location.pathname === "/moments" ? "text-white" : "text-gray-300"
