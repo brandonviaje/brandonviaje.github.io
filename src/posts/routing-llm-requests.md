@@ -9,7 +9,7 @@ Over the break I've been building bvLLM, a router in Go that sits in front of a 
 
 Before a model writes its first token, it has to read the whole prompt. That step is called prefill, and it produces the KV cache: the keys and values the model's attention needs for every token so far. Servers like vLLM and llama.cpp hold on to that cache, so if a new prompt starts with text they've already seen, they can skip most of the work.
 
-Chat apps make this matter a lot, because every turn resends the whole conversation. Turn 5 of a chat starts with turns 1 through 4. If turn 5 goes to the server that handled turn 4, most of the prompt is already cached. Put a normal round-robin load balancer in front, though, and turn 5 lands on whichever server is next. That server has never seen the conversation and has to recompute all of it. The user feels that as a longer wait before the first word shows up, which is called time to first token, or TTFT.
+Chat apps make this matter a lot, because every turn resends the whole conversation. Turn 5 of a chat starts with turns 1 through 4. If turn 5 goes to the server that handled turn 4, most of the prompt is already cached. Put a normal round-robin load balancer in front, and turn 5 lands on whichever server is next. That server has never seen the conversation and has to recompute all of it. The user feels a longer wait before the first word shows up, which is called time to first token, or TTFT.
 
 ## The setup
 

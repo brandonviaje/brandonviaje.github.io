@@ -37,9 +37,7 @@ Today `make test` runs perft on 6 standard positions and checks at every node th
 
 Once moves were right, the engine needed a way to judge positions and search ahead.
 
-The evaluation is handwritten: material, piece-square tables (bonuses for pieces on good squares), pawn structure and mobility. I actually tried an NNUE first, before writing the handwritten eval. Training the model took forever, I kept running into errors, and the evaluations it gave back were often just wrong. So I set it aside and wrote an evaluation by hand, one I could understand and fix one piece at a time. 
-
-I tried an NNUE early on before going with the handwritten eval but training the model took so long and I was getting so many errors and inaccurate evaluations 😭.
+The evaluation is handwritten: material, piece-square tables (bonuses for pieces on good squares), pawn structure and mobility. I actually tried an NNUE first, before writing the handwritten eval. Training the model took forever, I kept running into errors, and the evaluations it gave back were often just wrong 😭. So I set it aside and wrote an evaluation by hand, one I could understand and fix one piece at a time.
 
 The search is alpha-beta with iterative deepening, so it searches depth 1, then 2, then 3, until it runs out of time. On top of that:
 
