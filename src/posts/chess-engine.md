@@ -15,13 +15,13 @@ The other option is bitboards. A bitboard is a 64-bit integer where each bit is 
 
 I went with bitboards because almost every serious engine uses them and I wanted to learn why. The cost was that I'd never really worked with bitwise operations before, and I found out quickly what that meant.
 
-## Learning to think in bits
+## learning to think in bits
 
 The first surprise was wrapping. Squares are numbered 0 to 63, so if you shift a piece on the h-file one square to the right, it doesn't fall off the board. It shows up on the a-file one rank up. The fix is edge masks: before shifting, AND the bitboard with a mask that clears the file it would wrap from.
 
 For kings and knights, the attacked squares only depend on where the piece stands, so I precompute them once at startup and look them up from a 64-entry table. Sliding pieces (rooks, bishops, queens) are harder because their attacks depend on what's blocking them. For those I used magic bitboards: take the blocking pieces along the piece's lines, multiply by a precomputed "magic" number, shift, and use the result as an index into a table of attack sets. That took about a month to get right, including a table-indexing bug that sent lookups to the wrong entries.
 
-## Perft and perft divide
+## perft and perft divide
 
 A move generator has to be exactly right. Castling, en passant, promotions, and never leaving your own king in check all have to work, or the engine plays illegal moves or misses legal ones.
 
@@ -33,7 +33,7 @@ That's how I found most of my bugs. The trickiest was pawn attacks in check dete
 
 Today `make test` runs perft on 6 standard positions and checks at every node that undoing a move restores the board exactly. GitHub Actions runs it on every push.
 
-## Teaching it to play
+## teaching it to play
 
 Once moves were right, the engine needed a way to judge positions and search ahead.
 
@@ -47,7 +47,7 @@ The search is alpha-beta with iterative deepening, so it searches depth 1, then 
 
 The engine runs at about 1.4 million positions per second. The transposition table and killer moves cut the search tree by 64.6%, which brought a depth-7 search from 4,591 ms down to 1,566 ms.
 
-## Measuring strength with SPRT
+## measuring strength with SPRT
 
 At some point "it feels stronger" stopped being good enough. Now every change that affects play goes through SPRT: the new version plays the old one using fastchess until the result is statistically significant. Some of the biggest gains:
 
@@ -60,13 +60,13 @@ At some point "it feels stronger" stopped being good enough. Now every change th
 
 These are self-play gains against the previous version, not my Lichess rating. They also don't simply add up. Bug fixes go through it too: fixing a crash in check detection was worth +15 Elo on its own.
 
-## Playing on Lichess
+## lichess
 
 ViaMate runs 24/7 on Google Cloud, connected to Lichess through the lichess-bot bridge. It accepts challenges, manages its clock, and has played 100+ games against real people and other bots. [rating, a memorable win or loss]
 
 You can challenge it here (currently inactive billing issue heh..): [ViajeBot](https://lichess.org/@/ViajeBot)
 
-## What's next
+## next
 
 The next big step is coming back to NNUE: a small neural network trained on self-play data, which is what modern engines like Stockfish use for evaluation. This time I have a test suite and SPRT, so I'll know whether it actually makes the engine stronger.
 

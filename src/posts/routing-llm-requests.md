@@ -1,23 +1,23 @@
 ---
-title: Routing LLM requests: round-robin vs least-loaded
+title: routing LLM requests: round-robin vs least-loaded
 date: 2026-12-21
 ---
 
 Over the break I've been building bvLLM, a router in Go that sits in front of a few LLM servers and decides which one gets each request. This is the first post about it: what problem it solves, the first two routing policies, and the bugs I hit along the way.
 
-## The problem
+## the problem
 
 Before a model writes its first token, it has to read the whole prompt. That step is called prefill, and it produces the KV cache: the keys and values the model's attention needs for every token so far. Servers like vLLM and llama.cpp hold on to that cache, so if a new prompt starts with text they've already seen, they can skip most of the work.
 
 Chat apps make this matter a lot, because every turn resends the whole conversation. Turn 5 of a chat starts with turns 1 through 4. If turn 5 goes to the server that handled turn 4, most of the prompt is already cached. Put a normal round-robin load balancer in front, and turn 5 lands on whichever server is next. That server has never seen the conversation and has to recompute all of it. The user feels a longer wait before the first word shows up, which is called time to first token, or TTFT.
 
-## The setup
+## setup
 
 bvLLM speaks the same API as OpenAI, so any chat client can talk to it. Behind it are three model servers. For testing I use a simulator instead of real models, so I don't need a GPU for every experiment. Each simulated server processes prompts one at a time at 1,000 tokens per second, generates replies at 50 tokens per second, and remembers its 16 most recent conversations.
 
 Traffic comes from a load generator that starts new chat sessions on a random schedule and keeps going no matter how slow the servers get. That detail matters more than it sounds. If the load generator waited for each reply before sending the next request, it would slow down whenever the servers did, and the queueing I'm trying to measure would never show up. Every run also uses the same random seed, so each policy gets exactly the same traffic.
 
-## Least-loaded, and the bugs I hit
+## least-loaded, bugs I hit
 
 Round-robin is the baseline: server 1, server 2, server 3, repeat. The first real policy I wrote was least-loaded, which sends each request to the server with the fewest requests in flight. Simple idea, and I still got it wrong twice.
 
@@ -29,7 +29,7 @@ Then there's the question of what "load" even means. Counting requests treats a 
 
 Since ties are random, the tests call the policy 200 times per case, so a bug that only shows up on some picks still gets caught.
 
-## Results
+## results
 
 To see how the two policies behave as traffic grows, I ran both at four traffic levels, from half a new chat per second up to two. Each run lasted three minutes, and I restarted the servers before every run so each one started with an empty cache.
 
@@ -52,7 +52,7 @@ At two per second everything breaks. The traffic needs roughly 660,000 to 700,00
 
 The average TTFT at two per second was the same for both. Shuffling work around can't fix overload. The only way out is doing less work, which means more cache hits.
 
-## What's next
+## next
 
 Neither policy knows anything about what each server has cached. At normal traffic both reused about 77% of prompt tokens, and most of that is the system prompt every chat shares, which every server ends up caching anyway. At two chats per second it dropped to 64-66%, right when it mattered most. The real win is sending each conversation back to the server that already has its history. Next up are sticky sessions with rendezvous hashing, and then a prefix index that predicts each server's TTFT.
 
